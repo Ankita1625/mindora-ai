@@ -79,8 +79,20 @@ export function parseAnalysis(value: unknown, model: string): Analysis {
     const path = raw as Record<string, unknown>
     for (const field of ['name', 'description', 'strategy', 'horizon']) if (typeof path[field] !== 'string' || !(path[field] as string).trim()) throw new Error(`Path ${p + 1} is missing ${field}.`)
     for (const field of ['benefits', 'resources', 'risks', 'assumptions', 'indicators']) if (!arrayOfStrings(path[field])) throw new Error(`Path ${p + 1} has invalid ${field}.`)
-    for (const field of ['risk', 'opportunity', 'impact']) if (typeof path[field] !== 'number' || path[field] < 0 || path[field] > 100) throw new Error(`Path ${p + 1} has invalid ${field} score.`)
-    if (!Array.isArray(path.futures) || path.futures.length !== 3) throw new Error(`Path ${p + 1} must contain exactly three futures.`)
+    for (const field of ['risk', 'opportunity', 'impact']) {
+  const rawScore = path[field]
+  const score = typeof rawScore === 'number'
+    ? rawScore
+    : typeof rawScore === 'string' && rawScore.trim() !== ''
+      ? Number(rawScore.trim().replace(/%$/, ''))
+      : NaN
+
+  if (!Number.isFinite(score) || score < 0 || score > 100) {
+    throw new Error(`Path ${p + 1} has invalid ${field} score.`)
+  }
+
+  path[field] = score
+   } if (!Array.isArray(path.futures) || path.futures.length !== 3) throw new Error(`Path ${p + 1} must contain exactly three futures.`)
     const futures = path.futures.map((item, i) => {
       if (typeof item !== 'object' || item === null) throw new Error(`Future ${i + 1} is malformed.`)
       const future = item as Record<string, unknown>
