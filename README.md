@@ -15,12 +15,16 @@ Important choices involve competing objectives, limited resources, and uncertain
 - Ollama-backed what-if scenario reassessment with validated structured output and visible errors.
 - Scenario inspection with conditions, warning indicators, risks, and actions.
 - Interactive Three.js decision universe with orbit, zoom, and selectable future nodes.
-- Browser-local decision history and model settings; no cloud AI fallback.
+- Browser-local decision history with versioned JSON export and validated, merge-only import; no cloud AI fallback.
 - Capability-gated WebXR AR/VR session entry when reported as supported by the browser.
 
 ## Nine Futures Engine
 
 Each model-generated path contains a best-case, expected, and worst-case scenario. Future likelihood is qualitative or an AI estimate; it is not statistically verified. Invalid or incomplete model output is rejected and shown as an error. MINDORA does not fabricate fallback analyses.
+
+## Decision History portability
+
+Decision history lives in the current browser profile's local storage. Chrome and Edge use separate profiles and do not automatically synchronize MINDORA data. In **Decision history**, choose **Export JSON** to download a versioned backup. In the other browser, choose **Import backup**, select that file, review the number of records, then explicitly choose **Merge into this browser**. The importer validates the format, version, timestamps, decision fields, and any included nine-futures analysis. Existing records are retained and matching IDs are skipped. An invalid file is rejected as a whole with an error message. Keep the downloaded JSON backup somewhere safe if it matters to you.
 
 ## Architecture
 
@@ -73,6 +77,7 @@ None are required. The endpoint and model name are saved in browser local storag
 - `src/lib/decisions.ts` — types, validation, comparison, and local storage.
 - `src/lib/decisions.test.ts` — contract tests.
 - `src/styles.css` — dark navy responsive interface.
+- `docs/HACKATHON_EVIDENCE.md` — implementation and verification notes with known limitations.
 
 ## Troubleshooting
 
@@ -88,7 +93,7 @@ Screenshots will be added after a local app capture is available.
 
 ## Hackathon and roadmap
 
-Built as the MINDORA AI hackathon project. Run 2 includes the local analysis workflow, comparisons, documentation, tests, and immersive scene foundation. Remaining work: broader end-to-end coverage, real-device WebXR verification, and deployment/evidence preparation.
+Built as the MINDORA AI hackathon project. The current implementation includes local analysis, comparison, what-if reassessment, browser-local history transfer, and an immersive scene foundation. Remaining work includes broader end-to-end coverage, real-device WebXR verification, and deployment validation.
 
 ## License
 

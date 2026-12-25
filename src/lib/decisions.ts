@@ -10,12 +10,63 @@ export function validateInput(input: DecisionInput): string | null {
   return null
 }
 const KEY = 'mindora.decisions.v1'
-export function getDecisions(): Decision[] { try { const value: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return Array.isArray(value) ? value as Decision[] : [] } catch { return [] } }
+const EXPORT_FORMAT = 'mindora-decision-history'
+const EXPORT_VERSION = 1
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+function validateDecision(value: unknown): Decision {
+  if (!isRecord(value)) throw new Error('A decision record is not an object.')
+  for (const field of ['id', 'title', 'situation', 'objective', 'createdAt']) {
+    if (typeof value[field] !== 'string' || !value[field].trim()) throw new Error(`A decision record has an invalid ${field}.`)
+  }
+  for (const field of ['constraints', 'resources']) if (typeof value[field] !== 'string') throw new Error(`A decision record has an invalid ${field}.`)
+  if (Number.isNaN(Date.parse(value.createdAt as string))) throw new Error('A decision record has an invalid timestamp.')
+  if (value.analysis !== undefined) {
+    if (!isRecord(value.analysis) || typeof value.analysis.model !== 'string') throw new Error('A decision record has malformed analysis.')
+    const parsed = parseAnalysis(value.analysis, value.analysis.model)
+    parsed.generatedAt = typeof value.analysis.generatedAt === 'string' && !Number.isNaN(Date.parse(value.analysis.generatedAt)) ? value.analysis.generatedAt : parsed.generatedAt
+    value.analysis = parsed
+  }
+  return value as unknown as Decision
+}
+function readStoredDecisions(): Decision[] {
+  const raw = localStorage.getItem(KEY)
+  if (!raw) return []
+  const value: unknown = JSON.parse(raw)
+  if (!Array.isArray(value)) throw new Error('Saved decision history is not a valid list. Export or repair the browser data before saving.')
+  return value.map(validateDecision)
+}
+export function getDecisions(): Decision[] { try { return readStoredDecisions() } catch { return [] } }
+export function exportDecisions(decisions: Decision[]): string {
+  return JSON.stringify({ format: EXPORT_FORMAT, version: EXPORT_VERSION, exportedAt: new Date().toISOString(), decisions }, null, 2)
+}
+export function parseDecisionImport(json: string): Decision[] {
+  let value: unknown
+  try { value = JSON.parse(json) } catch { throw new Error('This file is not valid JSON.') }
+  if (!isRecord(value) || value.format !== EXPORT_FORMAT || value.version !== EXPORT_VERSION || !Array.isArray(value.decisions)) throw new Error('Unsupported decision backup format or version.')
+  return value.decisions.map(validateDecision)
+}
+export function mergeDecisions(existing: Decision[], incoming: Decision[]): { decisions: Decision[]; added: number; duplicates: number } {
+  const known = new Set(existing.map(item => item.id))
+  const additions: Decision[] = []
+  let duplicates = 0
+  for (const item of incoming) {
+    if (known.has(item.id)) { duplicates++; continue }
+    known.add(item.id)
+    additions.push(item)
+  }
+  return { decisions: [...additions, ...existing], added: additions.length, duplicates }
+}
+export function restoreDecisions(incoming: Decision[]): { added: number; duplicates: number } {
+  const existing = readStoredDecisions()
+  const merged = mergeDecisions(existing, incoming)
+  localStorage.setItem(KEY, JSON.stringify(merged.decisions))
+  return { added: merged.added, duplicates: merged.duplicates }
+}
 export function saveDecision(input: DecisionInput, analysis?: Analysis): Decision {
   const item: Decision = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString(), ...(analysis ? { analysis } : {}) }
-  localStorage.setItem(KEY, JSON.stringify([item, ...getDecisions()])); return item
+  localStorage.setItem(KEY, JSON.stringify([item, ...readStoredDecisions()])); return item
 }
-export function updateDecision(item: Decision): void { localStorage.setItem(KEY, JSON.stringify(getDecisions().map(row => row.id === item.id ? item : row))) }
+export function updateDecision(item: Decision): void { localStorage.setItem(KEY, JSON.stringify(readStoredDecisions().map(row => row.id === item.id ? item : row))) }
 export function comparePaths(paths: Path[]) { return paths.map(path => ({ name: path.name, risk: path.risk, opportunity: path.opportunity, impact: path.impact, horizon: path.horizon })) }
 
 const arrayOfStrings = (value: unknown): value is string[] => Array.isArray(value) && value.length >= 1 && value.every(item => typeof item === 'string' && item.trim())
