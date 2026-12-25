@@ -11,7 +11,8 @@ Important choices involve competing objectives, limited resources, and uncertain
 - Decision brief with goals, constraints, and resources.
 - Ollama integration defaulting to `qwen2.5:3b`, configurable in Settings.
 - Exactly three paths and nine futures, validated before display or storage.
-- Path comparison for risk, opportunity, impact, and time horizon.
+- Path comparison for risk, opportunity, impact, time horizon, resources, benefits, and risks.
+- Ollama-backed what-if scenario reassessment with validated structured output and visible errors.
 - Scenario inspection with conditions, warning indicators, risks, and actions.
 - Interactive Three.js decision universe with orbit, zoom, and selectable future nodes.
 - Browser-local decision history and model settings; no cloud AI fallback.
@@ -87,7 +88,7 @@ Screenshots will be added after a local app capture is available.
 
 ## Hackathon and roadmap
 
-Built as the MINDORA AI hackathon project. Run 2 includes the local analysis workflow, comparisons, documentation, tests, and immersive scene foundation. Planned work: broader end-to-end coverage, real-device WebXR verification, richer what-if editing, and deployment/evidence preparation.
+Built as the MINDORA AI hackathon project. Run 2 includes the local analysis workflow, comparisons, documentation, tests, and immersive scene foundation. Remaining work: broader end-to-end coverage, real-device WebXR verification, and deployment/evidence preparation.
 
 ## License
 
