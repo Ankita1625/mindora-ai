@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import type { Analysis } from './lib/decisions'
@@ -64,7 +64,7 @@ renderer.domElement.addEventListener('pointerup', handlePointerUp)
     return () => { window.removeEventListener('resize', resize); renderer.domElement.removeEventListener('pointerdown', handlePointerDown); renderer.domElement.removeEventListener('pointerup',handlePointerUp); renderer.setAnimationLoop(null); controls.dispose(); renderer.dispose(); scene.traverse(o => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()) } }); el.replaceChildren() }
   }, [analysis, onSelect])
   async function enter(mode: 'immersive-ar' | 'immersive-vr') { const xr = (navigator as XRNavigator).xr; const renderer = sessionRef.current; if (!xr || !renderer) return; try { const session = await xr.requestSession(mode, mode === 'immersive-ar' ? { requiredFeatures: ['local-floor'], optionalFeatures: ['dom-overlay'], domOverlay: { root: host.current } } : { optionalFeatures: ['local-floor'] }); renderer.setClearAlpha(mode === 'immersive-ar' ? 0 : 1); session.addEventListener('end', () => renderer.setClearAlpha(1), { once: true }); await renderer.xr.setSession(session) } catch { renderer.setClearAlpha(1); setSupport(mode === 'immersive-ar' ? { ...support, ar: false } : { ...support, vr: false }) } }
-  return <div className="universe-wrap"><div ref={host} className="universe-canvas" aria-label="Interactive 3D decision universe. Drag to rotate, scroll to zoom, select a future node."/><div className="universe-tools"><span>Drag to rotate Â· scroll to zoom Â· select a node</span>{support.ar && <button onClick={() => void enter('immersive-ar')}>Enter AR</button>}{support.vr && <button onClick={() => void enter('immersive-vr')}>Enter VR</button>}</div>{!support.ar && !support.vr && <small className="xr-note">Immersive AR/VR is unavailable in this browser. Desktop 3D navigation is active.</small>}</div>
+  return <div className="universe-wrap"><div ref={host} className="universe-canvas" aria-label="Interactive 3D decision universe. Drag to rotate, scroll to zoom, select a future node."/><div className="universe-tools"><span>Drag to rotate · scroll to zoom · select a node</span>{support.ar && <button onClick={() => void enter('immersive-ar')}>Enter AR</button>}{support.vr && <button onClick={() => void enter('immersive-vr')}>Enter VR</button>}</div>{!support.ar && !support.vr && <small className="xr-note">Immersive AR/VR is unavailable in this browser. Desktop 3D navigation is active.</small>}</div>
 }
 
 
