@@ -1,9 +1,9 @@
-
+﻿
 import { parseAnalysis, type Analysis, type DecisionInput } from './decisions'
 import type { ModelStatus, WhatIfResult } from './ollama'
 
 // We will replace this placeholder with your actual Render URL.
-const API_URL = 'https://YOUR-RENDER-SERVICE.onrender.com'
+const API_URL = 'https://mindora-ai-ldlz.onrender.com'
 
 async function request(path: string, body?: unknown) {
   let response: Response
@@ -43,7 +43,7 @@ export async function checkCloud(): Promise<ModelStatus> {
 
 export async function analyzeCloudDecision(input: DecisionInput): Promise<Analysis> {
   const data = await request('/api/analyze', { input })
-  return parseAnalysis(data, 'Groq · GPT-OSS 20B')
+  return parseAnalysis(data, 'Groq Â· GPT-OSS 20B')
 }
 
 export async function analyzeCloudWhatIf(
@@ -68,3 +68,4 @@ export async function analyzeCloudWhatIf(
 
   return data as WhatIfResult
 }
+
