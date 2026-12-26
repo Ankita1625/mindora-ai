@@ -1,5 +1,8 @@
 # MINDORA AI
 
+> **Live Application:** [Open MINDORA AI](https://ankita1625.github.io/mindora-ai/)
+>
+> **GitHub Repository:** [Ankita1625/mindora-ai](https://github.com/Ankita1625/mindora-ai)
 **Think Deeper. See Further. Decide Smarter.**
 
 MINDORA AI is a decision-intelligence workspace that helps users examine important choices, compare strategic options, and explore possible outcomes. It uses cloud-based AI analysis and an interactive 3D Future Universe to make complex decisions easier to reason about.
@@ -146,7 +149,21 @@ The two POST endpoints are intended to be called by the frontend or another API 
 | Render | Backend hosting |
 | Browser LocalStorage | Local decision history storage |
 
-## Run the project locally
+## Development Process and Tools Used
+
+MINDORA AI was developed through an AI-assisted workflow using the following tools and platforms:
+
+1. **KeplerCrew - Development and GitHub Workflow:** Used to coordinate development sessions, manage development runs, work with the GitHub repository, and integrate code changes.
+2. **OpenAI Codex - Application Development:** Used as the primary coding assistant to build the application, implement features, write frontend and backend code, debug errors, and improve the software.
+3. **Ollama - Initial Local AI Testing:** Used initially to run AI models locally and test MINDORA AI's decision-analysis capabilities.
+4. **Groq API - Cloud AI Integration:** The AI integration was later moved from local Ollama testing to the Groq API using the `openai/gpt-oss-20b` model. This powers the deployed application.
+5. **Render - Backend Hosting:** Hosts the Express backend, which communicates securely with the Groq API.
+6. **GitHub Pages - Frontend Hosting:** Hosts the React frontend. GitHub Actions automates the frontend build and deployment from the repository.
+
+**Development workflow:** KeplerCrew -> GitHub repository -> OpenAI Codex -> local Ollama testing -> Groq cloud AI -> Render backend -> GitHub Pages frontend.
+
+KeplerCrew and Codex supported development. Ollama was used during the initial local AI stage, while Groq powers the deployed AI integration.
+## Setup and Installation
 
 ### Prerequisites
 
@@ -306,6 +323,26 @@ Set `GROQ_API_KEY` in Render's environment settings. Keep the key private. The f
 ## Project status and limitations
 
 MINDORA is an evolving hackathon project. AI-generated scenarios are decision-support material, not professional advice or verified forecasts. Local history remains in the browser unless exported by the user. Cloud history, collaboration, advanced analytics, and phone-based AR are roadmap items rather than completed features.
+
+## Credits and Acknowledgements
+
+MINDORA AI was made possible with the help of the following tools, platforms, and technologies:
+
+- **KeplerCrew:** Development-run coordination and GitHub repository workflow.
+- **OpenAI Codex:** AI-assisted coding, debugging, feature implementation, and improvements.
+- **Ollama:** Initial local AI model testing.
+- **Groq:** Cloud AI inference through the Groq API using `openai/gpt-oss-20b`.
+- **React and TypeScript:** Frontend application development.
+- **Vite:** Frontend development server and production build.
+- **Express.js and Node.js:** Backend API and server runtime.
+- **Three.js:** Interactive 3D Future Universe.
+- **Lucide React:** Interface icons.
+- **Vitest:** Automated testing.
+- **Render:** Backend hosting.
+- **GitHub and GitHub Pages:** Source-code management and frontend hosting.
+- **GitHub Actions:** Automated frontend deployment.
+
+We acknowledge the developers and maintainers of these open-source technologies and the platforms that made this project possible.
 
 ## License
 
